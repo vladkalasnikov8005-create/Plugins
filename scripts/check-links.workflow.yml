@@ -1,0 +1,21 @@
+name: Проверка ссылок ШколаPRO
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # каждый понедельник в 06:00 UTC
+  workflow_dispatch:
+  push:
+    paths:
+      - "docs/assets/data.js"
+      - "scripts/check-links.js"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Проверить все видео
+        run: node scripts/check-links.js
